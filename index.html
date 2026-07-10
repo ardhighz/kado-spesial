@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun, Sayang!</title>
+    <style>
+        /* Desain Dasar & Skema Warna */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', serif;
+        }
+
+        body {
+            background-color: #f7f4ef; /* Warna krem hangat */
+            color: #4a4a4a;
+            scroll-behavior: smooth;
+        }
+
+        /* --- 1. GERBANG MASUK (PASSWORD GATE) --- */
+        #password-gate {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #f7f4ef;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .gate-box {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .gate-box h2 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #b58282;
+        }
+
+        .gate-box input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .gate-box button {
+            background-color: #b58282;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+
+        .gate-box button:hover {
+            background-color: #9e6b6b;
+        }
+
+        .error-msg {
+            color: #c94c4c;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* --- CONTAINER UTAMA --- */
+        .main-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            display: none; /* Bersembunyi sampai password benar */
+        }
+
+        /* --- 2. BERANDA (HERO SECTION) --- */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            color: #b58282;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-style: italic;
+            color: #8c8c8c;
+            margin-bottom: 30px;
+        }
+
+        .hero-img {
+            width: 100%;
+            max-height: 450px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        /* --- SECTION STANDAR --- */
+        section {
+            padding: 50px 0;
+            border-bottom: 1px solid #e6e1da;
+        }
+
+        section h2 {
+            text-align: center;
+            font-size: 24px;
+            color: #b58282;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        section h2::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 2px;
+            background-color: #b58282;
+            margin: 8px auto 0 auto;
+        }
+
+        /* --- 3. LINIMASA (TIMELINE) --- */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background-color: #e6e1da;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 5px;
+            width: 10px;
+            height: 100%;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #b58282;
+        }
+
+        .timeline-date {
+            font-weight: bold;
+            color: #b58282;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .timeline-title {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .timeline-content {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #666;
+        }
+
+        /* --- 4. GALERI FOTO --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .gallery-caption {
+            margin-top: 8px;
+            text-align: center;
+            font-size: 13px;
+            color: #777;
+            font-style: italic;
+        }
+
+        /* --- 5. SURAT / KAPSUL WAKTU --- */
+        .letter-box {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            line-height: 1.8;
+            font-size: 16px;
+            color: #555;
+            white-space: pre-line;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: #aaa;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="password-gate">
+        <div class="gate-box">
+            <h2>Kapsul Waktu Digital</h2>
+            <p style="font-size: 14px; color: #777; margin-bottom: 15px;">Masukkan tanggal jadian kita untuk membuka (Format: DDMMYY)</p>
+            <input type="password" id="password-input" placeholder="Contoh: 121124">
+            <button onclick="checkPassword()">Buka Kado</button>
+            <div id="error-message" class="error-msg">Hmm, sepertinya tanggalnya salah. Coba ingat lagi momen spesial kita!</div>
+        </div>
+    </div>
+
+    <div class="main-container" id="main-content">
+        
+        <header class="hero">
+            <h1>Selamat Ulang Tahun, Sayang!</h1>
+            <p>"Setiap hari bersamamu adalah momen terbaik dalam hidupku."</p>
+            <img src="foto-utama.jpeg" alt="Foto Kebersamaan Kita" class="hero-img">
+        </header>
+
+        <section id="story">
+            <h2>Perjalanan Kita</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">November 2024</div>
+                    <div class="timeline-title">Awal Cerita Baru</div>
+                    <div class="timeline-content">Hari di mana kita berdua memutuskan untuk memulai komitmen ini. Langkah kecil yang mengubah banyak hal menjadi lebih indah.</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">April 2025</div>
+                    <div class="timeline-title">Liburan Singkat Penuh Tawa</div>
+                    <div class="timeline-content">Momen ketika kita menghabiskan waktu bersama, menikmati udara segar dan obrolan hangat yang membuat kita semakin memahami satu sama lain.</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Hari Ini (11 Juli 2026)</div>
+                    <div class="timeline-title">Merayakan Dirimu</div>
+                    <div class="timeline-content">Satu tahun lebih telah berlalu, dan hari ini kita merayakan bertambahnya usiamu. Aku bersyukur bisa terus ada di setiap babak kehidupanmu.</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery">
+            <h2>Momen Terbaik Kita</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="foto1.jpeg" alt="Momen 1">
+                    <div class="gallery-caption">Senyum favoritku.</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="foto2.jpeg" alt="Momen 2">
+                    <div class="gallery-caption">Waktu jalan-jalan pagi itu.</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="foto3.jpeg" alt="Momen 3">
+                    <div class="gallery-caption">Tawa yang selalu kurindukan.</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="letter">
+            <h2>Surat Untukmu</h2>
+            <div class="letter-box">
+                Selamat ulang tahun untuk orang yang paling spesial di hidupku. 
+
+                Di hari yang indah ini, aku cuma mau bilang terima kasih. Terima kasih sudah menjadi pasangan yang luar biasa, sabar, dan selalu mendukungku dalam banyak hal. 
+
+                Aku berharap di usiamu yang baru ini, kamu selalu diberikan kesehatan, kebahagiaan, dan semua impian yang sedang kamu kejar bisa terwujud satu per satu. Ingat, aku akan selalu ada di sini untuk menemanimu, baik di hari yang cerah maupun mendung.
+
+                Semoga kamu menyukai ruang digital kecil yang kubuat khusus untukmu ini.
+
+                Dengan sayang,
+                Ardhi Abdurrahman Ghozi
+            </div>
+        </section>
+
+<!-- TOMBOL DOWNLOAD KUPON CINTA -->
+    <div style="text-align: center; margin-top: 40px;">
+        <p style="font-size: 15px; color: #8c8c8c; font-style: italic; margin-bottom: 15px;">
+            "Ada satu kejutan kecil lagi yang bisa kamu simpan..."
+        </p>
+        <a href="kupon_cinta_siap_print.pdf" download="Kupon_Cinta_Spesial.pdf" style="background-color: #b58282; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-family: 'Arial', sans-serif; font-weight: bold; font-size: 14px; display: inline-block; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+            🎁 Download Kupon Cinta
+        </a>
+    </div>
+
+        <footer>
+            <p>Dibuat dengan seluruh hati © 2026</p>
+        </footer>
+    </div>
+
+    <script>
+        function checkPassword() {
+            const passwordInput = document.getElementById('password-input').value;
+            const errorMsg = document.getElementById('error-message');
+            const gate = document.getElementById('password-gate');
+            const mainContent = document.getElementById('main-content');
+
+            // Ganti '121124' dengan tanggal jadian atau password yang Anda inginkan
+            const correctPassword = '091124'; 
+
+            if (passwordInput === correctPassword) {
+                gate.style.opacity = '0';
+                setTimeout(() => {
+                    gate.style.display = 'none';
+                    mainContent.style.display = 'block';
+                }, 500);
+            } else {
+                errorMsg.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
