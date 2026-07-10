@@ -337,18 +337,24 @@
         </footer>
     </div>
 
+    <!-- JAVASCRIPT UNTUK SISTEM PASSWORD & MUSIK -->
     <script>
         function checkPassword() {
             const passwordInput = document.getElementById('password-input').value;
             const errorMsg = document.getElementById('error-message');
             const gate = document.getElementById('password-gate');
             const mainContent = document.getElementById('main-content');
+            const bgMusic = document.getElementById('bg-music'); // Memanggil elemen musik
 
             // Ganti '121124' dengan tanggal jadian atau password yang Anda inginkan
             const correctPassword = '091124'; 
 
             if (passwordInput === correctPassword) {
                 gate.style.opacity = '0';
+                
+                // Memutar musik saat tombol diklik dan password benar
+                bgMusic.play(); 
+                
                 setTimeout(() => {
                     gate.style.display = 'none';
                     mainContent.style.display = 'block';
@@ -357,6 +363,5 @@
                 errorMsg.style.display = 'block';
             }
         }
-    </script>
-</body>
+    </script></body>
 </html>
